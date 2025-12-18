@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -24,9 +24,12 @@ const ContactSection = () => {
     message: "",
   });
 
+  const phoneNumber = "+971585878871";
+  const email = "mohamedmeshwady777@gmail.com";
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoLink = `mailto:mohamedmeshwady777@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+    const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
     window.location.href = mailtoLink;
     setOpen(false);
     // Reset form
@@ -38,24 +41,33 @@ const ContactSection = () => {
     });
   };
 
+  const handleWhatsApp = () => {
+    const message = "Hello! I would like to discuss a project with you.";
+    const whatsappUrl = `https://wa.me/${phoneNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
   const contactInfo = [
     {
       icon: Phone,
       label: t("phone"),
       value: "+971 58 587 8871",
       href: "tel:+971585878871",
+      onClick: null,
     },
     {
       icon: Mail,
       label: t("email"),
-      value: "mohamedmeshwady777@gmail.com",
-      href: "mailto:mohamedmeshwady777@gmail.com",
+      value: email,
+      href: `mailto:${email}`,
+      onClick: null,
     },
     {
       icon: MapPin,
       label: t("locationLabel"),
       value: t("location"),
       href: "#",
+      onClick: null,
     },
   ];
 
@@ -122,6 +134,13 @@ const ContactSection = () => {
                   <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
                   {t("callNow")}
                 </a>
+                <button
+                  onClick={handleWhatsApp}
+                  className="inline-flex items-center justify-center gap-2 h-12 sm:h-14 rounded-xl px-6 sm:px-10 text-base sm:text-lg font-medium bg-[#25D366] text-white hover:bg-[#20BA5A] transition-all"
+                >
+                  <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+                  WhatsApp
+                </button>
                 <Dialog open={open} onOpenChange={setOpen}>
                   <DialogTrigger asChild>
                     <button

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon, Globe, ArrowRight } from "lucide-react";
+import { Menu, X, Sun, Moon, Globe, ArrowRight, MessageCircle } from "lucide-react";
 import Logo from "./Logo";
 import { Button } from "./ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -42,6 +42,14 @@ const Navbar = () => {
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
     contactSection?.scrollIntoView({ behavior: "smooth" });
+    setIsMobileOpen(false);
+  };
+
+  const handleWhatsApp = () => {
+    const phoneNumber = "+971585878871";
+    const message = "Hello! I would like to discuss a project with you.";
+    const whatsappUrl = `https://wa.me/${phoneNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
     setIsMobileOpen(false);
   };
 
@@ -99,14 +107,13 @@ const Navbar = () => {
             </button>
 
             <button
-              onClick={scrollToContact}
-              className="group relative px-6 py-2.5 rounded-full bg-gradient-to-r from-primary to-gold-light text-primary-foreground font-medium text-sm lg:text-base overflow-hidden shadow-lg hover:shadow-gold transition-all duration-300 hover:scale-105"
+              onClick={handleWhatsApp}
+              className="group relative px-6 py-2.5 rounded-full bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white font-medium text-sm lg:text-base overflow-hidden shadow-lg hover:shadow-green-500/50 transition-all duration-300 hover:scale-105"
             >
               <span className="relative z-10 flex items-center gap-2">
+                <MessageCircle className="w-4 h-4" />
                 {t("letsTalk")}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-gold-light to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
           </div>
         </div>
@@ -162,14 +169,13 @@ const Navbar = () => {
             ))}
 
             <button
-              onClick={scrollToContact}
-              className="group relative mt-4 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-gold-light text-primary-foreground font-medium text-lg overflow-hidden shadow-lg hover:shadow-gold transition-all duration-300"
+              onClick={handleWhatsApp}
+              className="group relative mt-4 px-6 py-3 rounded-xl bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white font-medium text-lg overflow-hidden shadow-lg hover:shadow-green-500/50 transition-all duration-300"
             >
               <span className="relative z-10 flex items-center justify-center gap-2">
+                <MessageCircle className="w-5 h-5" />
                 {t("letsTalk")}
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-gold-light to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
           </div>
         </div>
